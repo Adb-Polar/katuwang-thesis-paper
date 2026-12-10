@@ -18,7 +18,7 @@ Server-side logic was handled through Next.js Route Handlers, which managed the 
 
 Prisma ORM 7.8.0 served as the type-safe interface between the application and the relational database, connecting through the Prisma MariaDB driver adapter. MySQL 9.7.0 was used in the development and testing environments, while the production deployment on Render connected to a managed MySQL-compatible cloud database over an encrypted (TLS) connection. The database stored user accounts, tutoring classes and sessions, assessment records, and other system data.
 
-Authentication and session management were implemented with NextAuth.js 4.24.15, using a credentials provider and JSON Web Token (JWT) sessions that carried each user's role for role-based access control. Passwords were hashed with bcrypt, as discussed in Section 3.1.3.1.
+Authentication and session management were implemented with NextAuth.js 4.24.15, using a credentials provider and JSON Web Token (JWT) sessions that carried each user's role for role-based access control. Passwords were hashed with bcrypt, as discussed in Section 3.1.3.
 
 Two supporting services were integrated. Transactional email for account verification, password recovery, and notifications was sent through the Brevo email API, with Resend as an alternative provider and Nodemailer for local development. Profile pictures were stored through UploadThing, the only file upload the platform accepts. Automated unit and API integration tests were written and run with Vitest 4.1.11.
 
@@ -81,8 +81,6 @@ These specifications reflect the higher end of the testing environment and were 
 
 	Because Katuwang serves secondary students, many of them minors, its development required well-founded choices on system security and core algorithmic design. Beyond choosing a technology stack, the research team assessed specific implementation decisions that directly affect the platform's effectiveness, safety, and integrity. This section explains the reasoning behind four of these choices: a weighted scoring algorithm to match student learners with suitable peer tutors, Role-Based Access Control (RBAC) to enforce user permissions, bcrypt to secure user passwords, and a policy for generating displayed names. Each decision was made by comparing the available alternatives on relevant criteria, so that the selected approach was technically sound and proportionate to the operational scale, resource limits, and data privacy obligations of a platform serving the Taysan Resettlement Integrated School community.
 
-### **3.1.3.1 Password Hashing Using Bcrypt** 
-
 Password hashing is a crucial security precaution that transforms a plaintext password into an irreversible, fixed-length string of characters. Hashed passwords are much safer to store in a database than encrypted ones, since they cannot be decrypted (Grassi et al., 2017). Among the available hashing algorithms, bcrypt was chosen for Katuwang because its design is especially well suited to password security in web applications.
 
 By adding a randomly generated salt to each password prior to hashing, bcrypt is an adaptive hashing function that stops attackers from cracking stored passwords using precomputed hash tables, also referred to as rainbow tables. More significantly, bcrypt has an adjustable cost factor that regulates the computational cost of the hashing procedure. Because the cost factor can be raised to prevent brute-force attacks, bcrypt is intrinsically future-resistant by design (Grassi et al., 2017). According to Aumasson (2024), bcrypt is far more resistant to contemporary attack vectors than general-purpose hashing functions because of its intentional slowness and salting mechanism. 
@@ -101,7 +99,7 @@ Faster hashing algorithms like MD5 and SHA-256, on the other hand, were created 
 
 As demonstrated in Table 4, bcrypt continues to be the industry standard for web applications because of its native salting, configurable cost factor, broad library support, and low implementation complexity, all of which are in line with Katuwang's technical scope and resource constraints, despite Argon2's potential advantage in fending off GPU-based attacks.
 
-### **3.1.3.2 Role-Based Access Control for User Permissions** 
+### **3.1.3.1 Role-Based Access Control for User Permissions** 
 
 A security model called Role-Based Access Control (RBAC) limits system access according to the roles that each user is assigned. Rather than giving each user direct access to permissions, RBAC links permissions to roles. Users are then given a role that matches their role in the system. This lowers the possibility of illegal access, data breaches, and unintentional abuse of system functions by guaranteeing that users can only access features and information pertinent to their duties (Hu et al., 2018).
 
@@ -121,7 +119,7 @@ Because RBAC offers a framework for a multi-role educational platform that is or
 
 Given its simplicity, scalability, and direct alignment with the platform's well-defined user role structure, RBAC is the best access control model for Katuwang, as Table 5 illustrates. 
 
-### **3.1.3.3 Weighted Scoring Algorithm for Tutor Matching** 
+### **3.1.3.2 Weighted Scoring Algorithm for Tutor Matching** 
 
 A weighted scoring algorithm is a decision-making method that evaluates multiple criteria simultaneously by assigning a numerical weight to each criterion based on its relative importance, computing a score for each candidate against those criteria, and selecting the candidate with the highest total weighted score (Zavadskas et al., 2016). In the context of tutor matching, this approach considers the most relevant factors together rather than in isolation: whether a tutor's class covers the topics the learner needs, whether the tutor is certified in those topics, whether the class sessions fall within the learner's preferred schedule, whether the class suits the learner's grade level, and how soon the next session begins. The result is a match that is both academically appropriate and logistically feasible. 
 
@@ -140,7 +138,7 @@ The weighted scoring algorithm was chosen over alternative matching techniques b
 
 Given its transparency, adaptability, low computational requirements, and compatibility with the operational limitations of a recently implemented school-based platform, the weighted scoring algorithm is the best matching strategy for Katuwang, as indicated in Table 6\. 
 
-### **3.1.3.4 Displayed Name Generation Policy** 
+### **3.1.3.3 Displayed Name Generation Policy** 
 
 To protect the identity of student users while keeping the platform structured and traceable, Katuwang automatically generated a display identifier for every registered user. Users could not choose their own display names, which prevented impersonation, inappropriate names, and duplicates. Instead, the platform assigned a unique system-generated identifier upon successful registration. In line with the data minimization principle of the Data Privacy Act of 2012 (Republic Act No. 10173), a student's real name, email address, and Learner Reference Number (LRN) were never shown to other students. 
 
