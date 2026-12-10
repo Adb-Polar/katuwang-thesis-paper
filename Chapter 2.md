@@ -100,23 +100,27 @@ The reviewed literature consistently treated instructional inefficiencies as a p
 
 ## **2.3 Concept of the Study**
 
-An Input-Process-Output (IPO) model served as a representation of the conceptual framework of this study, showing how academic needs, skills, and system interactions flowed within the Katuwang platform and were converted into structured tutoring support. By identifying the data it received, the development and integration processes it underwent, and the final platform that facilitated user collaboration, the IPO model acted as a guide for understanding how the system functioned. 
+An Input-Process-Output (IPO) model served as a representation of the conceptual framework of this study, showing how academic needs, skills, and system interactions flowed within the Katuwang platform and were converted into structured tutoring support. By identifying the data it received, the functions it performed, and the final platform that facilitated user collaboration, the IPO model acted as a guide for understanding how the system functioned. 
 
 |                            Input                             |                           Process                            |                            Output                            |
 | :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
-| Student learners Student tutor volunteers School administrators | Development of the *Katuwang* system including design, implementation, and integration of features for user interaction, management, and coordination | A centralized and organized platform for academic support and collaboration among students, tutors, and administrators |
+| Learner profile and academic needs (subjects, topics, schedule) | Registration and profile management | Peer tutoring management platform |
+| Tutor profile, subject expertise, and availability | Matching learners with tutors based on expertise and availability | Scheduled and organized tutoring sessions |
+| Session requests and schedules | Session scheduling and management | Session records and progress reports |
+|  | Monitoring and evaluation of tutoring sessions | Tools for tutors to manage their classes |
+| **Feedback:** Ratings and evaluation from learners and tutors (returned to Input) | | |
 
 # 
 
 ***Figure 1\.** Input-Process-Output (IPO) Model of Katuwang*
 
-As shown in Figure 1, the input component involved the students abilities and academic requirements that made up the system's input component. This covered both the learning needs, challenges and subject requirements of student learners as well as the subject strengths and areas of expertise of student tutors. These inputs provided the main information needed to comprehend how students could help each other in the tutoring setting. 
+As shown in Figure 1, the input component consisted of the information provided by the system's users. This included the profiles and academic needs of student learners, such as the subjects, topics, and schedules for which they needed assistance; the profiles, subject expertise, and availability of student tutors; and the session requests and schedules submitted through the system. These inputs provided the main information needed to understand how students could help one another in a tutoring setting.
 
-The process component involved the creation of the Katuwang system including its design implementation and integration of its essential features. The development of a useful platform that could effectively handle user interaction coordination and academic support was the main goal of this phase. In order to provide efficient tutoring services it guaranteed that the system appropriately managed data pertaining to student abilities and requirements. 
+The process component covered the main functions that the Katuwang system performed on these inputs. The system handled user registration and profile management, then matched student learners with student tutors based on the tutors' subject expertise and availability. It also scheduled and managed tutoring sessions, and it monitored and evaluated these sessions to ensure that tutoring services were delivered efficiently.
 
-The output component was a centralized tutoring management platform that linked school administrators, student tutors and students in an orderly system. It offered an organized setting for academic assistance facilitating effective teamwork, communication, and tutoring service access on a single platform. 
+The output component was a peer tutoring management platform that produced scheduled and organized tutoring sessions, along with session records and progress reports. The platform also gave student tutors tools to manage their classes, which provided a structured environment for academic assistance on a single platform.
 
-The feedback component of the system gathered and analyzed user-generated data following tutoring sessions with the goal of continuously improving the Katuwang platform. This included the learners' pre-test and post-test scores for each session, session attendance and completion records, and the reports that administrators used to monitor the development of students in class groups. 
+The feedback component gathered ratings and evaluations from student learners and student tutors after tutoring sessions. This feedback was returned to the input component to improve tutor matching and the quality of future sessions, which supported the continuous improvement of the Katuwang platform. 
 
 ## **2.4 Definition of Terms**
 
