@@ -1,0 +1,44 @@
+# **CHAPTER V**
+
+# **SUMMARY, CONCLUSIONS, AND RECOMMENDATIONS**
+
+This chapter presents the summary of findings, the conclusions, and the recommendations of the study. The summary restates the key results from Chapter IV for each specific objective. The conclusions state whether each objective was achieved based on those results, and the recommendations give next steps for Taysan Resettlement Integrated School, future developers, and future researchers. 
+
+# **5.1 Summary**
+
+Taysan Resettlement Integrated School (TRIS) had no formal way to manage peer tutoring. Learners who struggled asked classmates for help on their own, teachers tracked progress on paper, and split-shift classes left teachers little time for one-on-one assistance to their students. This study aimed to design, develop, and evaluate Katuwang, a web-based peer tutoring management platform for TRIS. The researchers followed the Agile Scrum framework and gathered requirements through a needs assessment of 16 learners and 2 teachers. They tested the system at the unit, integration, system, and user acceptance levels, and evaluated it with the ISO/IEC 25010:2023 product quality model. The evaluators were 7 information technology practitioners and 35 TRIS end users.
+
+For the first objective, the researchers developed Katuwang as a browser-based platform with separate portals for Student Learners, Student Tutors, and administrators. It has six core modules: User Management, Session Management, Tutor Matching, Assessment, Chatbot Assistant, and Analytics Dashboard. The needs assessment showed that 14 of 16 learners (87.50%) already asked classmates for help, and that shyness or lack of confidence (56.25%) and fear of being judged (43.75%) kept learners from asking. In response, every student received an anonymous ID (STU-XXXX or TUT-XXXX), passwords were hashed with bcrypt, and each role could reach only its own functions. Tutors could create one-on-one or small-group classes, learners could enroll in them, tutors took topic-certification quizzes, and learners took a pre-test and a post-test for each session.
+
+For the second objective, the researchers built tutor matching on a weighted scoring algorithm. Classes that passed the eligibility filters were scored on topic match (10 points per topic), certified topics (5 points per topic), schedule fit (up to 6 points), grade-level fit (up to 6 points), and how soon the next session was (up to 2 points). In the worked example, a matching class scored 35.57 points. When no class fit, learners could submit a topic request that a qualified tutor could accept.
+
+For the third objective, the researchers added a rule-based chatbot that recognizes 35 navigation intents and answers from a 26-entry FAQ knowledge base. It linked users to the right portal page, recommended live classes using the same matching engine, and gave a fallback message when it was not confident of an answer.
+
+For the fourth objective, the researchers built an analytics dashboard for administrators with seven charts. The charts covered users by role, grade level, and status; classes by subject and status; tutor certifications; and a daily enrollment trend for the last 30 days. Each chart could be filtered by period and, where it applied, by role, grade level, or subject.
+
+For the fifth objective, the system passed all 2,068 automated unit and integration test cases (100.00%) and all 37 end-to-end system test cases. In user acceptance testing with 35 TRIS end users, 11 of 12 scenarios (91.67%) passed on the first run. The failed scenario, a registration rate limit triggered by many sign-ups from the school's single public IP address, passed on retest after the limit was adjusted. Overall, 2,116 of 2,117 test cases (99.95%) passed on the first run, and the one major defect found was resolved. In the ISO/IEC 25010:2023 evaluation, the information technology practitioners gave an overall weighted mean of 3.94 and the end users gave 3.78, both interpreted as Agree (Very Satisfactory). Every characteristic was rated Agree on both forms. The practitioners rated Functional Suitability highest (4.26) and Interaction Capability lowest (3.54), with two Neutral indicators: validation messages (3.14) and feedback after an action (3.43). The end users rated Flexibility highest (3.86) and Reliability lowest (3.71). The system was set up for production on a Render Web Service with a managed MySQL-compatible cloud database.
+
+# **5.2 Conclusions**
+
+Based on the findings, the following conclusions were drawn:
+
+1. Katuwang was developed as a web-based peer tutoring management platform for TRIS, with all six core modules working as specified and passing the tests reported in Section 4.5.1. The platform hides students' real names behind anonymous IDs and limits each role to its own functions, and end users agreed that anonymous IDs made them more comfortable joining tutoring (3.86).  
+2. Tutor matching was implemented based on subject, topic, grade level, and availability, as the objective required, with extra points for certified tutors. The scoring was shown step by step in a worked example (35.57 points), and the information technology practitioners agreed that the matching ranks eligible tutors according to the documented rules (4.29).  
+3. A chatbot assistant was integrated for platform navigation, FAQs, and tutoring recommendations. End users agreed that it gave a useful answer or pointed them to the right page (3.66), although this was one of their lower-rated statements.  
+4. An analytics dashboard was designed and implemented for administrators, with seven filterable charts on users, classes, tutor certifications, and enrollment.  
+5. The system was evaluated with ISO/IEC 25010:2023 in terms of functional suitability, performance efficiency, interaction capability, reliability, flexibility, and security, and it met all six at the Agree (Very Satisfactory) level, with overall weighted means of 3.94 from the information technology practitioners and 3.78 from the end users. Testing supports this result: the first-run pass rate of 99.95% exceeded the 90.00% benchmark, and the only major defect was fixed before UAT sign-off.
+
+Taken together, these conclusions show that the general objective of designing, developing, and evaluating Katuwang for TRIS was achieved.
+
+# **5.3 Recommendations**
+
+In light of the findings and conclusions, the following are recommended:
+
+1. Future developers should improve Interaction Capability, the characteristic the information technology practitioners rated lowest (3.54). Form validation messages should say exactly what is wrong and how to fix it (3.14), and every save, submit, or cancel action should show a clear success or error message (3.43).  
+2. Future developers should improve Reliability, the characteristic the end users rated lowest (3.71). They should track page errors in the live system to find the causes of errors, blank pages, and crashes (3.60), and make sure that retrying a submission after an interruption never creates a duplicate record (3.57).  
+3. TRIS should assign at least one trained administrator to approve accounts, manage the subject catalog and question bank, and handle abuse reports. It should also hold a short orientation for new learners and tutors, since both teachers asked for orientation and guidance and end users rated understanding Katuwang's purpose at first use among their lowest statements (3.63).  
+4. TRIS should keep the system responsive by opening it a few minutes before scheduled sessions or by setting up an uptime monitor, because the free hosting tier sleeps after 15 minutes of inactivity. If usage grows, the same build may be moved to an always-on paid instance without code changes.  
+5. TRIS should run regular database backups with a tested restore, and review administrator accounts each school year to protect learners' personal data under Republic Act No. 10173\. The practitioners rated backup and restore (3.71) and end users rated the privacy of their personal information (3.66) lower than other items in those characteristics.  
+6. Future developers may add uploading of learning materials, such as worksheets, if tutoring later moves beyond the school premises, since file uploads were left out of this study's scope.  
+7. Future researchers may use the pre-test and post-test records collected over at least one school term to measure whether tutoring through Katuwang improves learner scores. This study evaluated software quality only and did not measure academic performance.  
+8. Future researchers may evaluate the three ISO/IEC 25010:2023 characteristics not covered in this study (Compatibility, Maintainability, and Safety), with a larger group of information technology practitioners than the seven who took part here.
