@@ -94,9 +94,11 @@
 
 <mark>The reviewed literature demonstrated that data privacy was an essential component of contemporary educational technology, particularly when serving underprivileged minority populations. Anicete and Ambat (2024) and Garcia et al. (2025) emphasized the need for data minimization and informed consent to protect sensitive student information both legally and ethically. Veloso and Martinez (2026) provided the technical rationale for implementing secure role-based access and privacy-first architectures. Together, these studies confirmed that Katuwang had to operate in a safe, technology-mediated setting that respected each student's privacy and dignity in order to effectively close academic skill gaps at Taysan Resettlement Integrated School.</mark>
 
-## **2.2 Gap Bridged by the study**
+## **2.2 Gap Bridged by the <mark>Study</mark>**
 
-The reviewed literature consistently treated instructional inefficiencies as a problem caused by systemic disasters and resource constraints, but none specifically examined a centralized, volunteer-driven digital platform designed for the socio-economic context of Philippine resettlement schools. Most existing research (e.g., Scammacca et al., 2020; Sooknanan and Seemungal, 2023\) focused on documenting the severity of academic skill gaps and pandemic-induced learning loss, without providing localized, scalable infrastructure for intervention. Although traditional mentorship models such as the Tulong-Dunong program fostered important human connections, they lacked the scalable, centralized digital infrastructure needed to coordinate volunteers and distribute resources effectively. Studies on technology-mediated environments further reinforced this gap. Libastari and Ziqri (2026) and Cha et al. (2025) established that the absence of integrated collaborative features and technical usability remained persistent barriers in educational platforms, while Shan (2024) demonstrated the viability of web-based peer tutoring coordination only within a well-resourced university setting. Kayanja et al. (2025) and Garet and Zeiser (2023) confirmed the efficiency gains of digital transition and technology-assisted tutoring respectively, yet neither addressed the specific operational needs of Philippine public schools under limited resources and out-of-field teaching conditions. Katuwang filled these gaps by turning informal peer help into a centralized, low-barrier web platform that addressed academic deficits, including those caused by out-of-field teaching and the COVID-19 pandemic. Unlike general-purpose learning systems, it operated strictly on a volunteer model rooted in the cultural value of bayanihan, removing the financial barriers usually associated with private tutoring for Grade 7 to 12 students. Katuwang introduced a role structure for student tutors, learners, and system administrators, with a weighted matching algorithm and an intent-based chatbot designed for the operational and administrative needs of Taysan Resettlement Integrated School. By operationalizing the mandates of Republic Act No. 12028 (ARAL Program Act) at the local level, this study provided a sustainable, student-driven remedy to generational educational disparities that existing literature had not yet fully addressed.
+The reviewed literature consistently treated instructional inefficiencies as a problem caused by systemic disasters and resource constraints, but none specifically examined a centralized, volunteer-driven digital platform designed for the socio-economic context of Philippine resettlement schools. Most existing research (e.g., Scammacca et al., 2020; Sooknanan and Seemungal, 2023\) focused on documenting the severity of academic skill gaps and pandemic-induced learning loss, without providing localized, scalable infrastructure for intervention. Although traditional mentorship models such as the Tulong-Dunong program fostered important human connections, they lacked the scalable, centralized digital infrastructure needed to coordinate volunteers and distribute resources effectively. Studies on technology-mediated environments further reinforced this gap. Libastari and Ziqri (2026) and Cha et al. (2025) established that the absence of integrated collaborative features and <mark>poor</mark> technical usability remained persistent barriers in educational platforms, while Shan (2024) demonstrated the viability of web-based peer tutoring coordination only within a well-resourced university setting. Kayanja et al. (2025) and Garet and Zeiser (2023) confirmed the efficiency gains of digital transition and technology-assisted tutoring<mark>,</mark> respectively, yet neither addressed the specific operational needs of Philippine public schools under limited resources and out-of-field teaching conditions.
+
+Katuwang filled these gaps by turning informal peer help into a centralized, low-barrier web platform that addressed academic deficits, including those caused by out-of-field teaching and the COVID-19 pandemic. Unlike general-purpose learning systems, it operated strictly on a volunteer model rooted in the cultural value of bayanihan, removing the financial barriers usually associated with private tutoring for <mark>students in Grades 7 to 12</mark>. Katuwang introduced a role structure for student tutors, <mark>student learners, administrators, and super administrators</mark>, with a weighted matching algorithm and an intent-based chatbot designed for the operational and administrative needs of Taysan Resettlement Integrated School. By operationalizing the mandates of Republic Act No. 12028 (ARAL Program Act) at the local level, this study provided a sustainable, student-driven remedy to generational educational disparities that existing literature had not yet fully addressed.
 
 ## **2.3 Concept of the Study**
 
@@ -126,7 +128,9 @@ An Input-Process-Output (IPO) model served as a representation of the conceptual
 
 The following terms are defined according to their specific application within the context of this study and are arranged in alphabetical order:
 
-**ARAL Program Act (Republic Act No. 12028\)** – The national legislation aimed at addressing learning loss through structured intervention programs, which Katuwang sought to operationalize at the local level.
+**<mark>Administrator</mark>** – A Taysan Resettlement Integrated School staff member who manages user accounts, approves and certifies tutors, monitors tutoring activity, and views the analytics dashboard and reports.
+
+**ARAL Program Act (Republic Act No. 12028\)** – The national legislation aimed at addressing learning loss through structured intervention programs, which Katuwang <mark>seeks</mark> to operationalize at the local level.
 
 **Bayanihan** – The voluntary and community-driven nature of the Katuwang platform, wherein student tutors freely give their time and knowledge to help fellow students without monetary compensation, reflecting a shared sense of educational responsibility within the school community.
 
@@ -138,8 +142,6 @@ The following terms are defined according to their specific application within t
 
 **Katuwang** – A web-based peer tutoring management platform designed as a voluntary, free academic support system for Taysan Resettlement Integrated School, connecting student tutors with learners through flexible peer learning sessions.
 
-**Learner** – A secondary (Grade 7 to 12\) student enrolled at Taysan Resettlement Integrated School who registers on the Katuwang platform to request and receive academic help from a student tutor in one or more subject areas.
-
 **Learning Analytics** – The analytics dashboard module of Katuwang that processes session records, enrollment data, and pre-test and post-test results to generate summarized reports and charts on tutoring activity and learner progress.
 
 **Out-of-Field Teaching** – The educational situation at Taysan Resettlement Integrated School wherein teachers are assigned to subjects outside their area of specialization, creating foundational learning gaps that the platform aims to address.
@@ -148,15 +150,17 @@ The following terms are defined according to their specific application within t
 
 **Peer Tutoring** – The structured academic support sessions facilitated through the Katuwang platform, wherein registered student tutors guide learners in specific topics, managed through scheduling and monitoring features.
 
-**Privacy by Design** – A development approach wherein security protocols and data protection features are built directly into the source code from the start of development.
+**Privacy by Design** – <mark>A development approach wherein data protection and security measures are built into the design of the Katuwang platform from the start of development rather than added afterward.</mark>
 
 **Privacy Literacy** – The level of awareness among students and parents regarding the protection of sensitive personal information and their digital rights.
 
 **Session** – A scheduled peer tutoring meeting facilitated through the Katuwang platform, managed through the scheduling and monitoring modules, wherein a registered tutor provides academic help to one or more learners.
 
-**System Administrator** – A Taysan Resettlement Integrated School staff member who manages user accounts, approves and certifies tutors, monitors tutoring activity, and views the analytics dashboard and reports.
+**<mark>Student Learner</mark>** – A secondary (<mark>Grades</mark> 7 to 12\) student enrolled at Taysan Resettlement Integrated School who registers on the Katuwang platform to request and receive academic help from a student tutor in one or more subject areas.
 
-**Tutor** – A student enrolled at Taysan Resettlement Integrated School who registers on the Katuwang platform to voluntarily provide academic help in subjects where they demonstrate competence and interest.
+**<mark>Student Tutor</mark>** – A student enrolled at Taysan Resettlement Integrated School who registers on the Katuwang platform to voluntarily provide academic help in subjects where they demonstrate competence and interest.
+
+**<mark>Super Administrator</mark>** – <mark>The highest-level user role in Katuwang, which holds all administrator permissions and is additionally authorized to manage administrator accounts and read the moderation audit log.</mark>
 
 **Usability** – The measure of how easily and effectively target users, including student learners, student tutors, and administrators, can navigate the platform to accomplish tasks such as registration, scheduling, and tutor matching.
 
