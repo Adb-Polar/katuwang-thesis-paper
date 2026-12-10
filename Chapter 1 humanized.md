@@ -1,0 +1,61 @@
+# **CHAPTER I**
+
+#  **THE PROBLEM AND ITS BACKGROUND**
+
+# **1.1 Background of the Study**
+
+Education drives social and economic development around the world, and schools today need to provide good learning resources so that students can build basic academic skills. Educators and researchers in different countries have found that students who receive proper academic help outside regular school hours tend to achieve better results. Peer tutoring is a highly effective, low-cost way to improve student performance that also encourages teamwork and builds a shared learning environment (Alegre et al. 2019).
+
+Demand for academic assistance is rising worldwide. The pandemic disrupted schools and caused various educational setbacks. According to the United Nations Educational, Scientific and Cultural Organization, "COVID-19 pandemic was linked to significant losses in learning due to school closures at the height of the crisis, impacting an estimated 1.6 billion learners." Because of the lost classroom time, learning disparities have emerged among learners in both lower and upper grades (UNESCO, 2023).
+
+The Philippine educational system faced three persistent problems: overcrowded classrooms, a lack of teaching resources, and the uneven distribution of qualified teachers in remote and resettlement communities (Hernando-Malipot, 2025). The Department of Education recognized these long-standing problems and recommended that schools adopt additional learning methods focused on student learning. The K to 12 Basic Education Program in the Philippines called for additional support for Filipino students who needed tutoring to meet international standards. However, Philippine public schools failed to implement formal peer tutoring programs because of logistical challenges, the absence of defined platforms, and the lack of systems for managing student volunteers (Department of Education, 2022).
+
+Taysan Resettlement Integrated School, located in Barangay 56-Taysan, Legazpi City, Albay, was the first integrated school in the Schools Division of Legazpi City (Taysan Resettlement Integrated School, 2023). Established in January 2007, the school began accepting students on July 8, 2008, to provide basic education to children who had lost their homes when their families were relocated from areas repeatedly hit by disasters, especially after Super Typhoon Reming struck the Bicol Region. Over time, enrollment outgrew the available classrooms. Because of overcrowding, junior high school students were split into morning and afternoon shifts, while senior high school students attended full-day classes. These physical limitations, however, were not the school's most critical problem. Students who reached senior high school still struggled with reading comprehension and basic mathematics, skills they should have acquired in primary school. The school also had no formal way to manage peer academic support, so struggling students could not get help outside class time. Teachers carried heavy student loads, taught in split shifts, and had to deliver content at a fast pace, which made it hard for them to give students personalized academic help.
+
+To address these problems, the researchers proposed Katuwang, a web-based peer tutoring management platform built for Taysan Resettlement Integrated School. Katuwang connected student volunteer tutors with student learners who needed help. It offered both one-on-one and multi-learner tutoring, so students could choose between individual and group sessions depending on the learner's needs. Participation was voluntary and free of charge, which reinforced the values of bayanihan and shared responsibility for learning.
+
+# **1.2 Objectives of the Study**
+
+### **General Objective**
+
+The general objective of this study was to design, develop, and evaluate Katuwang, a web-based peer tutoring management platform for Taysan Resettlement Integrated School. The system was designed to follow the service-learning principles of the Tulong Dunong Tutoring program and the mandates of the Academic Recovery and Accessible Learning (ARAL) Program Act (Republic Act No. 12028, 2024).
+
+### **Specific Objectives:**
+
+1. To develop a web-based peer tutoring management platform for TRIS with core modules.
+2. To implement tutor matching based on subject, specific topics, grade level, and availability.
+3. To integrate a chatbot assistant for platform navigation, FAQs, and tutoring recommendations.
+4. To design and implement an analytics dashboard for students, tutors, and administrators.
+5. To evaluate the developed system using ISO/IEC 25010 quality standards in terms of functional suitability, performance efficiency, interaction capability, reliability, flexibility, and security.
+
+# **1.3 Significance of the Study**
+
+The development of Katuwang is expected to benefit members of the school community and other stakeholders in the following ways.
+
+**Taysan Resettlement Integrated School (TRIS).** The platform gave the school a centralized, technology-based system for managing and recording peer tutoring activities. From a single dashboard, school administrators could view popular subject categories, active tutors, and completed sessions. Administrators could use this information to identify gaps in learning areas and put the necessary academic support programs in place. The platform is also expected to reduce the administrative work of arranging peer tutoring sessions by hand, since it replaces informal procedures with a structured system.
+
+**School Principal.** Summarized reports from the analytics dashboard could give the school principal a clearer view of the peer tutoring program. Data on tutoring activity, session participation, and the subjects in which students most often requested help could help the principal monitor the program, identify learning areas that need attention, and plan academic support initiatives in line with the Academic Recovery and Accessible Learning (ARAL) Program Act.
+
+**Student Learners.** Students could request sessions and topics through Katuwang based on their academic level, preferred schedule, and subject needs. The tutor matching module used a weighted scoring algorithm to recommend the most suitable class and tutor, to help ensure that the assistance they received was relevant to their needs. The assessment module gave learners a pre-test before and a post-test after each tutoring session, so they could see their learning progress more clearly. This organized support could help students improve their comprehension, gain confidence, and develop a more positive attitude toward learning. The platform was also designed in accordance with Republic Act No. 10173, the Data Privacy Act of 2012, to protect learners' personal information, especially that of minors, through anonymized usernames, password hashing, and role-based access control.
+
+**Student Tutors.** The platform gave academically capable students a structured way to contribute to their school community. Tutoring through Katuwang let student volunteers develop organizational leadership and communication skills while helping their peers academically. To maintain the quality and credibility of the peer tutoring program, the tutor assessment module qualified student tutors per topic, and administrators could require certification before a tutor taught that topic. In the spirit of bayanihan and shared responsibility for learning, this could give student tutors a sense of accountability and recognition in a secure, monitored virtual setting.
+
+**Teachers and Non-Teaching Staff.** The school administrator could generate reports from the analytics dashboard showing the subjects in which students most often requested help. Teachers could use these reports to identify persistent learning gaps, adjust their instruction, and see what academic support their students received outside the classroom. This could reduce the need for extensive manual monitoring and let teachers take more focused action, such as reteaching difficult topics or directing struggling students to the platform for extra help.
+
+**The Researchers.** The study helped the researchers develop their research skills and competencies. It also broadened their view of how technology can be used to solve problems and gave them practical experience and exposure.
+
+**Future Researchers.** Future researchers interested in educational technology and peer learning platforms may refer to this work and build on it. The system architecture, module design, matching algorithm, and assessment framework described in this study may guide the development of similar platforms in other public schools, especially in underserved communities and resettlement areas that need better access to organized, technology-based academic support.
+
+# **1.4 Scope and Delimitations**
+
+**Scope**
+
+This study focused on the design, development, and evaluation of Katuwang, a web-based peer tutoring management platform for secondary students in Taysan Resettlement Integrated School. The system was intended to centralize peer learning sessions among secondary students within TRIS and help the school identify student-specific needs. The study covered the development and implementation of six core modules.
+
+The user management module handled user registration, authentication, and profile management. Student tutors and tutees received automatically generated usernames to keep them anonymous, passwords were hashed using bcrypt, and Role-Based Access Control gave each user type only the permissions appropriate to its role. The session management module let student tutors organize and monitor tutoring sessions. The tutor matching module used a weighted scoring algorithm that considered subject expertise, specific topics, grade level compatibility, and tutor availability to recommend the most suitable tutoring class and peer tutor for each learner. If no tutor matched a learner's needs, the learner could submit a tutor request stating the subject, the topic, and their availability, and choose a preferred setup, either one-on-one or group. The assessment module supported two types of evaluation. The first was a tutor assessment that qualified student tutors per topic after registration; administrators could require certification before a tutor taught that topic. The second was a pre- and post-test that learners took before and after each tutoring session to measure their learning progress. The chatbot assistant module used intent-based response logic to identify user requests and give predefined assistance. It guided users through the platform, answered frequently asked questions, and recommended tutoring sessions based on learner needs. Lastly, the analytics dashboard module provided summarized reports and visual insights on tutoring activity, session participation, and overall system usage. Administrators had a dashboard of charts, learners had a My Progress page with a PDF/CSV progress report, and tutors had a PDF/CSV class report and summary.
+
+The platform was built as a web application that runs on modern web browsers on both desktop and mobile devices, so any user within the institution could access it. The study also included an evaluation of the system using the ISO/IEC 25010 software quality standards to assess its functional suitability, performance efficiency, interaction capability, reliability, flexibility, and security.
+
+ **Delimitations**
+
+The study did not cover students and schools outside the secondary level of Taysan Resettlement Integrated School, and Katuwang was not developed for commercial or profit-generating purposes. The platform had no file upload feature for storing worksheets and other learning materials, because tutoring took place only within the school premises. The chatbot assistant was not designed to replace peer tutoring sessions or to respond to requests beyond its predefined intents. The analytics dashboard did not use advanced analytical methods such as deep learning, predictive modeling, or educational data mining. Lastly, Katuwang did not guarantee improved academic performance among students, since it served only as a support tool for facilitating peer tutoring sessions.
