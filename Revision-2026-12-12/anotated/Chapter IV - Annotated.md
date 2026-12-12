@@ -4,7 +4,9 @@
 
 ## **4.1 Needs Assessment Results**
 
-The development of Katuwang is based on Objectives 1-4 presented in Section 1.2, and the requirements presented in Table 9, which are encountered by users in the order they are listed. The first 3 subsections are for the landing page (4.2.1), account registration and e-mail verification for learners and tutors (4.2.2), and account login (4.2.3). Learners locate tutors and classes, request topics, enroll in classes, monitor their progress and receive support from the chatbot assistant in the Student Learner Portal (4.2.4). The Student Tutor Portal (4.2.5) lets the tutor create classes, respond to requests for classes, take topic certification tests, and view reports of classes. The Administrator has access to the Administrator Portal (4.2.6) to manage users, classes, assessments, and the curriculum catalog, while the Super Administrator is also able to manage administrator accounts and view the audit log (4.2.7). This section concludes with the system architecture (4.2.8) and entity-relationship diagram of the database (4.2.9). The tutor matching module (Objective 2), the chatbot assistant (Objective 3\) and the analytics dashboards (Objective 4\) are explained in the portals users can access them. This section presents the results of the needs assessment survey of 16 learners and 2 teachers at TRIS, which identified the problems in the school's existing peer tutoring practice and the requirements that Katuwang had to meet.   
+~~The development of Katuwang is based on Objectives 1-4 presented in Section 1.2, and the requirements presented in Table 9, which are encountered by users in the order they are listed. The first 3 subsections are for the landing page (4.2.1), account registration and e-mail verification for learners and tutors (4.2.2), and account login (4.2.3). Learners locate tutors and classes, request topics, enroll in classes, monitor their progress and receive support from the chatbot assistant in the Student Learner Portal (4.2.4). The Student Tutor Portal (4.2.5) lets the tutor create classes, respond to requests for classes, take topic certification tests, and view reports of classes. The Administrator has access to the Administrator Portal (4.2.6) to manage users, classes, assessments, and the curriculum catalog, while the Super Administrator is also able to manage administrator accounts and view the audit log (4.2.7). This section concludes with the system architecture (4.2.8) and entity-relationship diagram of the database (4.2.9). The tutor matching module (Objective 2), the chatbot assistant (Objective 3\) and the analytics dashboards (Objective 4\) are explained in the portals users can access them. This section presents the results of the needs assessment survey of 16 learners and 2 teachers at TRIS, which identified the problems in the school's existing peer tutoring practice and the requirements that Katuwang had to meet.~~<sup>#30</sup>
+
+<mark>**[#30 STRUCTURE:** This paragraph repeats the overview at the start of Section 4.2, so it is removed from Section 4.1.**]**</mark>
 
 ### **4.1.1 Survey Results**
 
@@ -43,9 +45,9 @@ As shown in Table 8, all 16 students reported that they sometimes had difficulty
 | *NFR-01* | *The system shall protect users' personal data in compliance with Republic Act No. 10173 through anonymous identifiers, bcrypt password hashing, and role-based access control.*  | *Non-Functional* | *High*  |
 | *NFR-02* | *The system shall run in modern web browsers on desktop and mobile devices without installation.*  | *Non-Functional* | *High*  |
 
- 	Table 9 lists 11 requirements, 9 functional and 2 non-functional. Nine were rated High priority because the tutoring cycle at TRIS depends on them: class creation and enrollment (FR-01), tutor matching (FR-02), topic certification (FR-03), pre-test and post-test assessment (FR-04), progress and activity reports (FR-07), administrator oversight (FR-09), and the requirements on data privacy and browser access (NFR-01 to NFR-02). The chatbot assistant (FR-05), tutor requests (FR-06), and in-platform notifications (FR-08) were rated Medium because users can still find, join, and complete tutoring sessions without them. Table 10 traces these requirements back to the problems in Table 8 and to the modules that address them.
+ 	Table 9 lists 11 requirements, 9 functional and 2 non-functional. Nine were rated High priority because the tutoring cycle at TRIS depends on them: class creation and enrollment (FR-01), tutor matching (FR-02), topic certification (FR-03), pre-test and post-test assessment (FR-04), progress and activity reports (FR-07), administrator oversight (FR-09), and the requirements on data privacy and browser access (NFR-01 to NFR-02). The chatbot assistant (FR-05), tutor requests (FR-06), and in-platform notifications (FR-08) were rated Medium because users can still find, join, and complete tutoring sessions without them. Table 10 traces these requirements back to the problems ~~in Table 8~~<mark>[in Table X, a list that defines problems P1 to P8]</mark><sup>#10</sup> and to the modules that address them.
 
-<mark>**[#10 REFERENCE:** Table 8 is the respondent profile, not a list of problems, and the problem codes P1 to P8 used in Table 10 are not defined anywhere in the chapter. Add a short list or table of the identified problems and point to it here. Also, the opening paragraph of Section 4.1 repeats the overview of Section 4.2 before the needs-assessment results; consider moving it to Section 4.2.**]**</mark> 
+<mark>**[#10 REFERENCE:** Table 8 is the respondent profile. The problem codes P1 to P8 in Table 10 are not defined in this chapter, and the earlier Chapter 4 (its Table 12) defines only P1 to P5. Add a table that defines all eight problems and put its number here.**]**</mark> 
 
 ***Table 10\.** Traceability of identified problems to requirements and system modules*  
 
@@ -134,6 +136,35 @@ Figure 14 shows the learner's request history, which lists active, expired, and 
 
 ***Figure 15\.** Learner Browse Classes*  
 Figure 15 shows the Browse Classes page, where learners view published classes and filter them by grade, subject, and topic. Each class card shows the subject, topic, schedule, duration, tutor ID, and the number of remaining slots.
+
+<mark>When a Student Learner uses Auto Match, Katuwang first removes ineligible classes using the filters described in Section 3.1.3.3 and then scores the remaining classes using the criteria in Table 11.</mark><sup>#28</sup>
+
+<mark>***Table 11\.** Weighted scoring criteria of the tutor matching algorithm*</mark><sup>#28</sup>
+
+| <mark>Criterion</mark> | <mark>Point weight</mark> | <mark>Scoring basis</mark> |
+| --------------------- | ------------------------- | ------------------------------------------------------------ |
+| <mark>Topic match</mark> | <mark>10.00 points per topic</mark> | <mark>Awarded for each requested topic covered by the candidate class.</mark> |
+| <mark>Certified topic bonus</mark> | <mark>5.00 points per topic</mark> | <mark>Awarded for each matched topic in which the tutor holds a CERTIFIED status.</mark> |
+| <mark>Schedule fit</mark> | <mark>0.00 to 6.00 points</mark> | <mark>6.00 points multiplied by the share of the class's upcoming sessions that fall within the learner's preferred day and time slots.</mark> |
+| <mark>Grade-level fit</mark> | <mark>6.00 / 3.00 / 2.00 / 0.00</mark> | <mark>6.00 for an exact grade match, 3.00 for one grade level apart, 2.00 for classes open to all grades, and 0.00 otherwise.</mark> |
+| <mark>Soonness tiebreaker</mark> | <mark>0.00 to 2.00 points</mark> | <mark>2.00 points if the next session occurs today, decaying linearly to 0.00 over a 14-day window.</mark> |
+
+<mark>The total compatibility score S for a candidate class is computed as S \= (10 × T\_m) \+ (5 × T\_c) \+ (6 × F\_s / U) \+ G \+ R, where T\_m denotes the count of matched topics, T\_c denotes the count of certified matched topics, F\_s denotes the count of the class's upcoming sessions that fall within the learner's preferred schedule slots, U denotes the total count of the class's upcoming sessions, G denotes the grade-level alignment points, and R denotes the soonness tiebreaker computed as R \= 2 × (1 − d / 14\) for d days until the next session (0 ≤ d ≤ 14, and 0 otherwise). Candidate classes are ranked in descending order of S, with ties resolved in favor of the earlier upcoming session. Table 12 illustrates a complete worked computation for a Grade 9 learner requesting Mathematics tutoring on Linear Equations and Quadratic Equations for Tuesday from 3:00 p.m. to 4:00 p.m., evaluated against a Grade 9 tutor certified in Linear Equations whose next session occurs on Tuesday at 3:30 p.m., three days after the request, and whose second upcoming session falls outside the learner's preferred slot.</mark><sup>#28</sup>
+
+<mark>***Table 12\.** Worked computation of a tutor matching score*</mark><sup>#28</sup>
+
+| <mark>Score component</mark> | <mark>Calculation expression</mark> | <mark>Points earned</mark> |
+| --------------------- | ----------------------------------------------------------- | ------------- |
+| <mark>Topic match</mark> | <mark>2 matched topics × 10.00</mark> | <mark>20.00</mark> |
+| <mark>Certified topic bonus</mark> | <mark>1 certified matched topic × 5.00</mark> | <mark>5.00</mark> |
+| <mark>Schedule fit</mark> | <mark>6.00 × (1 of 2 upcoming sessions within the preferred slot)</mark> | <mark>3.00</mark> |
+| <mark>Grade-level fit</mark> | <mark>Exact grade match (Grade 9 \= Grade 9\)</mark> | <mark>6.00</mark> |
+| <mark>Soonness tiebreaker</mark> | <mark>2 × (1 − 3 / 14\)</mark> | <mark>1.57</mark> |
+| <mark>**Total match score**</mark> | <mark>**20.00 \+ 5.00 \+ 3.00 \+ 6.00 \+ 1.57**</mark> | <mark>**35.57**</mark> |
+
+<mark>As verified in Table 12, the candidate class achieves a total compatibility score of 35.57 points.</mark><sup>#28</sup>
+
+<mark>**[#28 RESTORED:** The weights table and the worked example are restored from the earlier Chapter 4 (its Tables 16 and 17), with the table numbers updated. The weights match the source code (`src/lib/matching.ts`). Because two tables are added here, every later table in Chapter IV is renumbered (#29).**]**</mark>
 
 *![](../images/image13.png)*  
 ***Figure 16\.** Learner Enrolled Classes List*  
@@ -301,8 +332,8 @@ Katuwang was evaluated in two stages in response to Objective 5\. First, the dev
 
 ### **4.3.1 System Testing Results**
 
-	Before the user evaluation, the development team tested Katuwang with an automated test suite written in Vitest. Unit tests checked the core functions on their own, including the weighted matching algorithm, the anonymous ID generator, the chatbot intent classifier, and the input validators, along with the interface components and the data scripts. Integration tests covered the API route handlers of every portal. ~~Each route~~<mark>Each covered route</mark><sup>#13</sup> was tested for normal use, rejected input, sign-in and role checks, and business rules. Table 11 summarizes the results by module area.   
-***Table 11\.** Automated unit and API integration test suite results by module area* 
+	Before the user evaluation, the development team tested Katuwang with an automated test suite written in Vitest. Unit tests checked the core functions on their own, including the weighted matching algorithm, the anonymous ID generator, the chatbot intent classifier, and the input validators, along with the interface components and the data scripts. Integration tests covered the API route handlers of every portal. ~~Each route~~<mark>Each covered route</mark><sup>#13</sup> was tested for normal use, rejected input, sign-in and role checks, and business rules. ~~Table 11~~<mark>Table 13</mark><sup>#29</sup> summarizes the results by module area.   
+***~~Table 11~~<mark>Table 13</mark><sup>#29</sup>\.** Automated unit and API integration test suite results by module area* 
 
 | Module area  | Test files  | Test cases  | Passed  | Failed  | Skipped  | Pass rate  |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
@@ -316,11 +347,13 @@ Katuwang was evaluated in two stages in response to Objective 5\. First, the dev
 | Data-seeding and question-bank scripts | 10 | 48 | 48 | 0 | 0 | 100.00% |
 | Total  | 238 | **2,068** | **2,068** | **0** | **0** | **100.00%** |
 
-As reported in ~~Table 10~~<mark>Table 11</mark><sup>#14</sup>, all 2,068 test cases in 238 test files passed, with no failed or skipped cases. The resulting pass rate of 100.00 percent exceeds the 90.00 percent testing benchmark of the course. The total includes 107 integration tests that ran against a live MariaDB database. These tests were run one file at a time on empty, dedicated test databases, because several of them share catalog data and fail unpredictably when run in parallel on one database. Table 11 summarizes the test results across all four testing levels.   
+As reported in ~~Table 10~~<mark>Table 13</mark><sup>#14</sup>, all 2,068 test cases in 238 test files passed<mark> on the version of the code dated [date; these counts match the 8 December 2026 version]</mark><sup>#15</sup>, with no failed or skipped cases. The resulting pass rate of 100.00 percent exceeds the 90.00 percent testing benchmark of the course. The total includes 107 integration tests that ran against a live MariaDB database. These tests were run one file at a time on empty, dedicated test databases, because several of them share catalog data and fail unpredictably when run in parallel on one database. ~~Table 11~~<mark>Table 14</mark><sup>#29</sup> summarizes the test results across all four testing levels.   
 
-<mark>**[#15 FLAG:** The counts of 2,068 test cases in 238 files match an earlier version of the code (8 December 2026), from before the learner and tutor dashboard analytics shown in Figures 10 and 23 were added. The newest code has 2,109 test cases in 246 files. Re-run the full test suite, including the 107 live-database tests, on the version that the screenshots show, then update both Table 11s, this section, and Chapter V Section 5.1. Or state the date or version the counts come from. Four administrator API routes also have no tests (assessment-attempts, assessment-questions/coverage, question-requests, and subjects/[id]/topics). There are also two tables numbered Table 11; renumber the second one and the tables after it.**]**</mark>
+<mark>**[#29 REFERENCE:** Two tables were numbered Table 11, and Tables 11 and 12 were added in Section 4.2.4 (#28), so the tables from here to the end of the chapter are renumbered: the two Table 11s become Tables 13 and 14, and Tables 12 to 19 become Tables 15 to 22.**]**</mark>
 
-***Table 11\.** Summary of test execution across all four testing levels* 
+<mark>**[#15 FLAG:** The newest code has 2,109 test cases in 246 files, because the dashboard analytics shown in Figures 10 and 23 were added after 8 December 2026. Either fill in the date of the run, or re-run the full suite (including the 107 live-database tests) on the version shown in the screenshots and update the numbers here and in Chapter V Section 5.1. Four administrator API routes have no tests (assessment-attempts, assessment-questions/coverage, question-requests, and subjects/[id]/topics).**]**</mark>
+
+***~~Table 11~~<mark>Table 14</mark><sup>#29</sup>\.** Summary of test execution across all four testing levels* 
 
 | Testing level  | Cases executed  | Passed  | Failed  | Pass rate  |
 | ----- | ----- | ----- | ----- | ----- |
@@ -331,11 +364,11 @@ As reported in ~~Table 10~~<mark>Table 11</mark><sup>#14</sup>, all 2,068 test c
 | User acceptance testing (35 TRIS end users)  | 12  | 11  | 1 | 91.67%  |
 | Total  | 2,117  | 2,116  | 1 | 99.95%  |
 
-Table 11 shows that every unit, integration, and system test passed. The unit and integration rows come from the same Vitest run, and add up to the 2,068 cases in ~~Table 10~~<mark>Table 11</mark><sup>#16</sup>\. The 37 end-to-end system tests were run in a web browser on the same version of the code. The UAT figures are taken from the sign-off form of the session at the TRIS computer laboratory, where 11 of the 12 scenarios passed on the first run (91.67%). The one failed scenario, UAT-01, passed on retest after its cause was fixed, which brought the UAT result to 12 of 12 (100.00%).
+~~Table 11~~<mark>Table 14</mark><sup>#29</sup> shows that every unit, integration, and system test passed. The unit and integration rows come from the same Vitest run, and add up to the 2,068 cases in ~~Table 10~~<mark>Table 13</mark><sup>#16</sup>\. The 37 end-to-end system tests were run <mark>manually</mark><sup>#17</sup> in a web browser on the same version of the code. The UAT figures are taken from the sign-off form of the session at the TRIS computer laboratory, where 11 of the 12 scenarios passed on the first run (91.67%). The one failed scenario, UAT-01, passed on retest after its cause was fixed, which brought the UAT result to 12 of 12 (100.00%).
 
-<mark>**[#17 FLAG:** The repository has no code for the 37 end-to-end system tests. If they were run by hand in a browser, say so and list the scenarios and results in an appendix. Do not describe them as automated.**]**</mark> Counting first-run results, 2,116 of the 2,117 cases across the four levels passed (99.95%). Table 12 summarizes the defect by severity and disposition.   
+<mark>**[#17 FLAG:** The repository has no code for these tests. Confirm that they were run by hand, and list the 37 scenarios and their results in an appendix.**]**</mark> Counting first-run results, 2,116 of the 2,117 cases across the four levels passed (99.95%). Table 12 summarizes the defect by severity and disposition.   
 
-**Table 12\.** Summary of defects by severity and disposition
+**~~Table 12~~<mark>Table 15</mark><sup>#29</sup>\.** Summary of defects by severity and disposition
 
 
 | Severity level  | Found  | Resolved  | Deferred  | Disposition of deferred items  |
@@ -345,17 +378,17 @@ Table 11 shows that every unit, integration, and system test passed. The unit an
 | Minor | 0 | 0 | 0 | None  |
 | Total | 1 | 1 | 0 |  |
 
-As shown in Table 12, testing found one major defect, UAT-01, which appeared during user acceptance testing at the TRIS computer laboratory. The system's rate limit restricted the number of registrations allowed from one public IP address, and all the computers and mobile phones in the laboratory reached the internet through the school's single public IP address. After the first few students registered, some of the others received a "too many requests" message and could not create their accounts. The development team fixed the defect by recalibrating the limit, and when the scenario was run again, the students were able to register. No critical or minor defects were found and none was deferred, so no defect remained open at UAT sign-off. 
+As shown in ~~Table 12~~<mark>Table 15</mark><sup>#29</sup>, testing found one major defect, UAT-01, which appeared during user acceptance testing at the TRIS computer laboratory. The system's rate limit restricted the number of registrations allowed from one public IP address, and all the computers and mobile phones in the laboratory reached the internet through the school's single public IP address. After the first few students registered, some of the others received a "too many requests" message and could not create their accounts. The development team fixed the defect by ~~recalibrating the limit~~<mark>raising the per-network registration limit</mark><sup>#18</sup>, and when the scenario was run again, the students were able to register. No critical or minor defects were found and none was deferred, so no defect remained open at UAT sign-off. 
 
-<mark>**[#18 FLAG:** The rate-limit code changes that fixed this defect are dated 2 and 3 December 2026, before the evaluation dates of 4 and 5 December given in Section 4.4. Check the date of the UAT session. If the limit was raised through Render's settings, it would not appear in the code history; in that case write "by raising the per-network registration limit through configuration".**]**</mark>
+<mark>**[#18 FLAG:** The rate-limit code changes are dated 2 and 3 December 2026, before the evaluation dates of 4 and 5 December in Section 4.4. Check the date of the UAT session. If the limit was raised later through Render's settings, it would not appear in the code history.**]**</mark>
 
 **4.4 Evaluation Results**
 
 Katuwang was evaluated by 42 people from outside the development team, 35 end users from TRIS and 7 information technology practitioners. After a supervised orientation and a hands-on walkthrough of the core modules, each evaluator answered one of the two questionnaires described in Section 3.3, both based on the ISO/IEC 25010:2023 product quality model. The practitioners answered a 30-item evaluation form, and the Student Learners, Student Tutors, and administrators or teachers-in-charge answered a 26-item end-user evaluation form written in plain language. Every item was rated on the five-point scale in Table 7\.  
 
-Both forms covered the six quality characteristics named in Objective 5: Functional Suitability, Performance Efficiency, Interaction Capability, Reliability, Flexibility, and Security. The remaining three characteristics of ISO/IEC 25010:2023 were not evaluated: Compatibility, because Katuwang does not exchange data with third-party systems; Maintainability, because the evaluation covered only the running system; and Safety, because Katuwang controls no physical or safety-critical hardware. Table 13 presents the distribution of the evaluators. 
+Both forms covered the six quality characteristics named in Objective 5: Functional Suitability, Performance Efficiency, Interaction Capability, Reliability, Flexibility, and Security. The remaining three characteristics of ISO/IEC 25010:2023 were not evaluated: Compatibility, because Katuwang does not exchange data with third-party systems; Maintainability, because the evaluation covered only the running system; and Safety, because Katuwang controls no physical or safety-critical hardware. ~~Table 13~~<mark>Table 16</mark><sup>#29</sup> presents the distribution of the evaluators. 
 
-***Table 13\.** Distribution of system evaluators*
+***~~Table 13~~<mark>Table 16</mark><sup>#29</sup>\.** Distribution of system evaluators*
 
 | Group of evaluators | Form answered  | Number  | Percentage  | Basis for inclusion  |
 | :---- | :---- | :---- | :---- | :---- |
@@ -365,9 +398,9 @@ Both forms covered the six quality characteristics named in Objective 5: Functio
 | Information technology practitioners  | Katuwang IT Experts Testing | 7 | 16.67  | Able to judge characteristics that end users cannot fully observe, such as performance efficiency, reliability, and security  |
 | Total  |  | 42 | 100.00  |  |
 
-As shown in Table 13, end users made up 35 of the 42 evaluators (83.33%). They answered the end-user form on December 4 and 5, 2026, mostly on a phone (15) or a school computer (15), with the other 5 using a laptop or desktop. Most connected through the school Wi-Fi (19) or mobile data (10); the rest used home Wi-Fi (5) or a coin-operated piso Wi-Fi (1). The seven information technology practitioners (four junior programmers, two ICTO programmers, and one programmer) answered the evaluation form on November 16 and 24, 2026\. Table 14 reproduces the scale in Table 7, which was used to interpret the responses of both groups. 
+As shown in ~~Table 13~~<mark>Table 16</mark><sup>#29</sup>, end users made up 35 of the 42 evaluators (83.33%). They answered the end-user form on December 4 and 5, 2026, mostly on a phone (15) or a school computer (15), with the other 5 using a laptop or desktop. Most connected through the school Wi-Fi (19) or mobile data (10); the rest used home Wi-Fi (5) or a coin-operated piso Wi-Fi (1). The seven information technology practitioners (four junior programmers, two ICTO programmers, and one programmer) answered the evaluation form on November 16 and 24, 2026\. ~~Table 14~~<mark>Table 17</mark><sup>#29</sup> reproduces the scale in Table 7, which was used to interpret the responses of both groups. 
 
-**Table 14\.** Five-point evaluation scale, range of means, and verbal interpretation 
+**~~Table 14~~<mark>Table 17</mark><sup>#29</sup>\.** Five-point evaluation scale, range of means, and verbal interpretation 
 
 | Scale weight  | Range of weighted means  | Verbal interpretation	 | Description  |
 | :---- | :---- | :---- | :---- |
@@ -377,9 +410,9 @@ As shown in Table 13, end users made up 35 of the 42 evaluators (83.33%). They a
 | 2 | 1.50 – 2.49  | Disagree  | The system demonstrates low compliance with the evaluated attributes.  |
 | 1 | 1.00 – 1.49  | Strongly Disagree  | The system demonstrates very low or no compliance with the evaluated attributes.  |
 
-The weighted mean (WM) of each quality characteristic was computed as WM \= Σ(f × w) / n, where f is the number of responses at a rating level, w is the weight of that level in Table 14, and n is the total number of responses to the characteristic's items. The overall weighted mean of each form is the average of its six characteristic means, and all means were rounded to two decimal places. The mean of every item is presented in Appendix Z. Table 15 shows the computation for Functional Suitability on the evaluation form, where seven practitioners rated five items for a total of 35 responses. 
+The weighted mean (WM) of each quality characteristic was computed as WM \= Σ(f × w) / n, where f is the number of responses at a rating level, w is the weight of that level in ~~Table 14~~<mark>Table 17</mark><sup>#29</sup>, and n is the total number of responses to the characteristic's items. The overall weighted mean of each form is the average of its six characteristic means, and all means were rounded to two decimal places. The mean of every item is presented in Appendix Z. ~~Table 15~~<mark>Table 18</mark><sup>#29</sup> shows the computation for Functional Suitability on the evaluation form, where seven practitioners rated five items for a total of 35 responses. 
 
-***Table 15\.** Worked weighted-mean computation for Functional Suitability on the Katuwang IT Experts Testing Form (A1 to A5).* 
+***~~Table 15~~<mark>Table 18</mark><sup>#29</sup>\.** Worked weighted-mean computation for Functional Suitability on the Katuwang IT Experts Testing Form (A1 to A5).* 
 
 | Rating level | Weight (w)	 | Frequency (f) | Product (f × w) |
 | :---- | :---- | :---- | :---- |
@@ -390,9 +423,9 @@ The weighted mean (WM) of each quality characteristic was computed as WM \= Σ(f
 | Strongly Disagree  | 1 | 0 | 0 |
 | Total  |  | 35 | 149  |
 
-As shown in Table 15, the products of the 35 responses add up to 149, so the weighted mean of Functional Suitability on the evaluation form is 149 / 35 \= 4.26, which is interpreted as Agree in Table 14\. The means of the other characteristics on both forms were computed the same way, and Table 16 summarizes them.
+As shown in ~~Table 15~~<mark>Table 18</mark><sup>#29</sup>, the products of the 35 responses add up to 149, so the weighted mean of Functional Suitability on the evaluation form is 149 / 35 \= 4.26, which is interpreted as Agree in ~~Table 14~~<mark>Table 17</mark><sup>#29</sup>\. The means of the other characteristics on both forms were computed the same way, and ~~Table 16~~<mark>Table 19</mark><sup>#29</sup> summarizes them.
 
-***Table 16\.** Summary of ISO/IEC 25010:2023 evaluation results by quality characteristic*
+***~~Table 16~~<mark>Table 19</mark><sup>#29</sup>\.** Summary of ISO/IEC 25010:2023 evaluation results by quality characteristic*
 
 | Quality characteristic | Evaluation form WM (n \= 7\) | Interpretation | End-user form WM (n \= 35\) | Interpretation |
 | ----- | ----- | ----- | ----- | ----- |
@@ -404,15 +437,81 @@ As shown in Table 15, the products of the 35 responses add up to 149, so the wei
 | Security | 3.86 | Agree (Very Satisfactory) | 3.77 | Agree (Very Satisfactory) |
 | Overall weighted mean | 3.94 | Agree (Very Satisfactory) | 3.78 | Agree (Very Satisfactory) |
 
-As shown in Table 16, Katuwang obtained an overall weighted mean of 3.94 on the evaluation form and 3.78 on the end-user form, and every characteristic was rated Agree on both forms. The practitioners gave their highest ratings to Functional Suitability (4.26), Performance Efficiency (4.20), and Flexibility (4.00). End users rated Flexibility highest (3.86), followed by Interaction Capability (3.81). The Flexibility result matches how the end users took part, since they used phones, school computers, and laptops during the evaluation.
+As shown in ~~Table 16~~<mark>Table 19</mark><sup>#29</sup>, Katuwang obtained an overall weighted mean of 3.94 on the evaluation form and 3.78 on the end-user form, and every characteristic was rated Agree on both forms. The practitioners gave their highest ratings to Functional Suitability (4.26), Performance Efficiency (4.20), and Flexibility (4.00). End users rated Flexibility highest (3.86), followed by Interaction Capability (3.81). The Flexibility result matches how the end users took part, since they used phones, school computers, and laptops during the evaluation.
 
 The two groups differed on their lowest characteristic. The practitioners rated Interaction Capability lowest (3.54), with the lowest items on validation messages that help users correct invalid input (3.14) and on feedback about the result of session and assessment actions (3.43). End users, by contrast, rated it second highest. Reliability was lowest for end users (3.71) and second lowest for the practitioners (3.77). Its weakest items concerned errors and interruptions: working without errors, blank pages, or crashes (3.60, end-user form), avoiding duplicate records when a submission is retried (3.57, evaluation form), and finding saved records intact on return (3.71, end-user form). These findings are carried into the recommendations in Section 5.3.
 
-Among the end users, the administrators and teachers-in-charge gave the highest overall mean (4.19), followed by the Student Tutors (3.72) and the Student Learners (3.71). Taken together with the testing results in Section 4.3, where every automated and system test passed and the one defect found was fixed, these ratings indicate that Katuwang is acceptable for deployment at TRIS, which addresses Objective 5\. The Flexibility result matches how the end users took part, since they used phones, school computers, and laptops during the evaluation. Table 17 presents the weighted mean of each item on the evaluation form. 
+Among the end users, the administrators and teachers-in-charge gave the highest overall mean (4.19), followed by the Student Tutors (3.72) and the Student Learners (3.71). Taken together with the testing results in Section 4.3, where every automated and system test passed and the one defect found was fixed, these ratings indicate that Katuwang is acceptable for deployment at TRIS, which addresses Objective 5\. The Flexibility result matches how the end users took part, since they used phones, school computers, and laptops during the evaluation. ~~Table 17~~<mark>Table 20</mark><sup>#29</sup> presents the weighted mean of each item on the evaluation form. 
 
-**Table 17\.** Item-level results of the evaluation form (n \= 7\) 
+**~~Table 17~~<mark>Table 20</mark><sup>#29</sup>\.** Item-level results of the evaluation form (n \= 7\) 
 
-<mark>**[#19 FLAG:** The rows of Table 17 are the same 26 end-user statements and values as Table 18. The text below describes 30 practitioner items with codes A1 to F3 (for example A4 and B2 at 4.43, C4 at 3.14). The practitioner item table seems to have been replaced by a copy of Table 18; restore the correct table.**]**</mark>
+<mark>**[#19 FLAG:** The struck rows were a copy of the end-user statements in Table 18 (now Table 21). The highlighted table restores the 30 practitioner items (A1 to F5) from the earlier Chapter 4 (its Table 25). Their values match the text below this table.**]**</mark>
+
+| Characteristic | Statement | WM | Interpretation |
+| ----- | ----- | ----- | ----- |
+| ~~Functional Suitability~~ | ~~1\. Katuwang had the features I needed to do my task.~~ | ~~3.91~~ | ~~Agree~~ |
+|  | ~~2\. The results I saw were correct (e.g., the right class, schedule, score, or total).~~ | ~~3.83~~ | ~~Agree~~ |
+|  | ~~3\. I could finish the tasks inside Katuwang without needing another app.~~ | ~~3.74~~ | ~~Agree~~ |
+|  | ~~4\. The chatbot gave a useful answer or pointed me to the right page.~~ | ~~3.66~~ | ~~Agree~~ |
+| ~~Performance Efficiency~~ | ~~1\. Logging in and opening my dashboard was quick.~~ | ~~3.80~~ | ~~Agree~~ |
+|  | ~~2\. Pages and lists loaded without long waiting.~~ | ~~3.86~~ | ~~Agree~~ |
+|  | ~~3\. When I submitted something (a form, test, or class), I got the result quickly.~~ | ~~3.63~~ | ~~Agree~~ |
+| ~~Interaction Capability~~ | ~~1\. I understood what Katuwang is for as soon as I started.~~ | ~~3.63~~ | ~~Agree~~ |
+|  | ~~2\. I could figure out what to do without anyone explaining it to me.~~ | ~~3.66~~ | ~~Agree~~ |
+|  | ~~3\. The words, labels, and buttons were easy to understand.~~ | ~~3.94~~ | ~~Agree~~ |
+|  | ~~4\. It was easy to find the page or feature I was looking for.~~ | ~~3.91~~ | ~~Agree~~ |
+|  | ~~5\. After I clicked a button, it was clear whether the action worked or not.~~ | ~~3.89~~ | ~~Agree~~ |
+|  | ~~6\. When I made a mistake in a form, the message told me how to fix it.~~ | ~~3.83~~ | ~~Agree~~ |
+|  | ~~7\. The text was easy to read and the screens looked neat and organized.~~ | ~~3.80~~ | ~~Agree~~ |
+|  | ~~8\. I am confident I could use Katuwang again next time without help.~~ | ~~3.86~~ | ~~Agree~~ |
+| ~~Reliability~~ | ~~1\. Katuwang worked without errors, blank pages, or crashes.~~ | ~~3.60~~ | ~~Agree~~ |
+|  | ~~2\. What I saved (account, enrollment, answers, class) was still there when I came back to it.~~ | ~~3.71~~ | ~~Agree~~ |
+|  | ~~3\. When I refreshed the page or went back, nothing was lost or doubled.~~ | ~~3.83~~ | ~~Agree~~ |
+| ~~Security~~ | ~~1\. I feel my personal information is kept private on Katuwang.~~ | ~~3.66~~ | ~~Agree~~ |
+|  | ~~2\. Seeing anonymous IDs (STU-/TUT-) instead of real names makes me more comfortable joining tutoring.~~ | ~~3.86~~ | ~~Agree~~ |
+|  | ~~3\. I could only see my own records, not other students' personal information.~~ | ~~3.74~~ | ~~Agree~~ |
+|  | ~~4\. Logging in and out felt secure.~~ | ~~3.77~~ | ~~Agree~~ |
+|  | ~~5\. I understood the privacy consent I agreed to when signing up.~~ | ~~3.83~~ | ~~Agree~~ |
+| ~~Flexibility~~ | ~~1\. Katuwang worked well on the device I used today.~~ | ~~3.83~~ | ~~Agree~~ |
+|  | ~~2\. I could see and use all the buttons and information without zooming or scrolling sideways.~~ | ~~3.89~~ | ~~Agree~~ |
+|  | ~~3\. I would be able to use Katuwang on the device I have at home.~~ | ~~3.86~~ | ~~Agree~~ |
+
+| <mark>Characteristic</mark> | <mark>Indicator</mark> | <mark>WM</mark> | <mark>Interpretation</mark> |
+| ---------------------- | ------------------------------------------------------------ | ---- | -------------- |
+| <mark>Functional Suitability</mark> | <mark>A1. The implemented modules cover the approved peer tutoring workflow from registration to session completion.</mark> | <mark>4.14</mark> | <mark>Agree</mark> |
+|  | <mark>A2. Tutor matching ranks eligible tutors according to the documented subject, topic, grade-level, and availability rules.</mark> | <mark>4.29</mark> | <mark>Agree</mark> |
+|  | <mark>A3. The tutor qualification assessment accurately evaluates a tutor's knowledge and competency in their chosen subject.</mark> | <mark>4.14</mark> | <mark>Agree</mark> |
+|  | <mark>A4. Learner pre-test and post-test scores agree with the answer key and scoring rules.</mark> | <mark>4.43</mark> | <mark>Agree</mark> |
+|  | <mark>A5. The available functions let each authorized role complete its assigned tutoring tasks without unnecessary workarounds.</mark> | <mark>4.29</mark> | <mark>Agree</mark> |
+| <mark>Performance Efficiency</mark> | <mark>B1. Login and dashboard pages respond within the agreed response-time target.</mark> | <mark>4.29</mark> | <mark>Agree</mark> |
+|  | <mark>B2. Tutor searches and matching results are processed and displayed efficiently.</mark> | <mark>4.43</mark> | <mark>Agree</mark> |
+|  | <mark>B3. Assessment submissions are processed within the agreed response-time target.</mark> | <mark>4.14</mark> | <mark>Agree</mark> |
+|  | <mark>B4. Measured CPU, memory, and database use remain within the agreed resource limits during the test.</mark> | <mark>4.14</mark> | <mark>Agree</mark> |
+|  | <mark>B5. The system supports the agreed number of simultaneous users while meeting the defined performance targets.</mark> | <mark>4.00</mark> | <mark>Agree</mark> |
+| <mark>Interaction Capability</mark> | <mark>C1. Screen labels and instructions make the purpose of each main function clear.</mark> | <mark>3.86</mark> | <mark>Agree</mark> |
+|  | <mark>C2. The navigation lets users learn how to complete the main tutoring tasks.</mark> | <mark>3.71</mark> | <mark>Agree</mark> |
+|  | <mark>C3. Session and assessment controls provide clear feedback about the result of each action.</mark> | <mark>3.43</mark> | <mark>Neutral</mark> |
+|  | <mark>C4. Validation messages help users correct invalid input before submission.</mark> | <mark>3.14</mark> | <mark>Neutral</mark> |
+|  | <mark>C5. The interface is accessible and easy to use, with keyboard navigation and readable text contrast.</mark> | <mark>3.57</mark> | <mark>Agree</mark> |
+| <mark>Reliability</mark> | <mark>D1. Repeated execution of the core tutoring workflow completes without unexpected application failures.</mark> | <mark>3.86</mark> | <mark>Agree</mark> |
+|  | <mark>D2. The system remains available and accessible to users during normal operating hours.</mark> | <mark>3.86</mark> | <mark>Agree</mark> |
+|  | <mark>D3. A controlled network or service interruption does not corrupt a saved session or assessment record.</mark> | <mark>3.86</mark> | <mark>Agree</mark> |
+|  | <mark>D4. The system successfully restores backed-up data without losing important records.</mark> | <mark>3.71</mark> | <mark>Agree</mark> |
+|  | <mark>D5. Retrying a submission after an interruption avoids creating duplicate session or assessment records.</mark> | <mark>3.57</mark> | <mark>Agree</mark> |
+| <mark>Security</mark> | <mark>E1. Role and record-level access controls prevent users from viewing another user's restricted personal or assessment data.</mark> | <mark>3.86</mark> | <mark>Agree</mark> |
+|  | <mark>E2. Server-side controls reject unauthorized changes to session records, assessment results, and user roles.</mark> | <mark>3.86</mark> | <mark>Agree</mark> |
+|  | <mark>E3. Authentication and session controls prevent access with invalid credentials or an expired or logged-out session.</mark> | <mark>3.86</mark> | <mark>Agree</mark> |
+|  | <mark>E4. Audit records identify the responsible account, action, and time for the critical events defined in the test plan.</mark> | <mark>4.00</mark> | <mark>Agree</mark> |
+|  | <mark>E5. The system protects its endpoints against common security threats, such as injection attacks and repeated unauthorized login attempts.</mark> | <mark>3.71</mark> | <mark>Agree</mark> |
+| <mark>Flexibility</mark> | <mark>F1. The tutoring tasks function properly across supported desktop and mobile browsers.</mark> | <mark>4.00</mark> | <mark>Agree</mark> |
+|  | <mark>F2. The layout remains usable on the supported screen sizes without hiding essential controls.</mark> | <mark>3.86</mark> | <mark>Agree</mark> |
+|  | <mark>F3. The application can be successfully installed and configured in the intended environment.</mark> | <mark>4.29</mark> | <mark>Agree</mark> |
+|  | <mark>F4. The system can handle an increasing number of users and workloads as usage grows.</mark> | <mark>3.71</mark> | <mark>Agree</mark> |
+|  | <mark>F5. The system can be transferred to another environment without losing important data or affecting its core functionalities.</mark> | <mark>4.14</mark> | <mark>Agree</mark> |
+
+As shown in ~~Table 17~~<mark>Table 20</mark><sup>#29</sup>, 28 of the 30 items on the evaluation form were rated Agree and two were rated Neutral. The highest-rated items were the agreement of pre-test and post-test scores with the answer key (A4) and the efficiency of tutor searches and matching results (B2), both at 4.43. Four items followed at 4.29: the ranking of eligible tutors (A2), the completion of each role's tasks without workarounds (A5), the response time of the login and dashboard pages (B1), and installation in the intended environment (F3). Both Neutral items belong to Interaction Capability: validation messages that help users correct invalid input (C4, 3.14) and clear feedback on the result of session and assessment actions (C3, 3.43). ~~Table 18~~<mark>Table 21</mark><sup>#29</sup> presents the mean of each statement on the end-user form. 
+
+***~~Table 18~~<mark>Table 21</mark><sup>#29</sup>\.** Statement-level results of the end-user evaluation form (n \= 35\)* 
 
 | Characteristic | Statement | WM | Interpretation |
 | ----- | ----- | ----- | ----- |
@@ -443,58 +542,25 @@ Among the end users, the administrators and teachers-in-charge gave the highest 
 |  | 2\. I could see and use all the buttons and information without zooming or scrolling sideways. | 3.89 | Agree |
 |  | 3\. I would be able to use Katuwang on the device I have at home. | 3.86 | Agree |
 
-As shown in Table 17, 28 of the 30 items on the evaluation form were rated Agree and two were rated Neutral. The highest-rated items were the agreement of pre-test and post-test scores with the answer key (A4) and the efficiency of tutor searches and matching results (B2), both at 4.43. Four items followed at 4.29: the ranking of eligible tutors (A2), the completion of each role's tasks without workarounds (A5), the response time of the login and dashboard pages (B1), and installation in the intended environment (F3). Both Neutral items belong to Interaction Capability: validation messages that help users correct invalid input (C4, 3.14) and clear feedback on the result of session and assessment actions (C3, 3.43). Table 18 presents the mean of each statement on the end-user form. 
-
-***Table 18\.** Statement-level results of the end-user evaluation form (n \= 35\)* 
-
-| Characteristic | Statement | WM | Interpretation |
-| ----- | ----- | ----- | ----- |
-| Functional Suitability | 1\. Katuwang had the features I needed to do my task. | 3.91 | Agree |
-|  | 2\. The results I saw were correct (e.g., the right class, schedule, score, or total). | 3.83 | Agree |
-|  | 3\. I could finish the tasks inside Katuwang without needing another app. | 3.74 | Agree |
-|  | 4\. The chatbot gave a useful answer or pointed me to the right page. | 3.66 | Agree |
-| Performance Efficiency | 1\. Logging in and opening my dashboard was quick. | 3.80 | Agree |
-|  | 2\. Pages and lists loaded without long waiting. | 3.86 | Agree |
-|  | 3\. When I submitted something (a form, test, or class), I got the result quickly. | 3.63 | Agree |
-| Interaction Capability | 1\. I understood what Katuwang is for as soon as I started. | 3.63 | Agree |
-|  | 2\. I could figure out what to do without anyone explaining it to me. | 3.66 | Agree |
-|  | 3\. The words, labels, and buttons were easy to understand. | 3.94 | Agree |
-|  | 4\. It was easy to find the page or feature I was looking for. | 3.91 | Agree |
-|  | 5\. After I clicked a button, it was clear whether the action worked or not. | 3.89 | Agree |
-|  | 6\. When I made a mistake in a form, the message told me how to fix it. | 3.83 | Agree |
-|  | 7\. The text was easy to read and the screens looked neat and organized. | 3.80 | Agree |
-|  | 8\. I am confident I could use Katuwang again next time without help. | 3.86 | Agree |
-| Reliability | 1\. Katuwang worked without errors, blank pages, or crashes. | 3.60 | Agree |
-|  | 2\. What I saved (account, enrollment, answers, class) was still there when I came back to it. | 3.71 | Agree |
-|  | 3\. When I refreshed the page or went back, nothing was lost or doubled. | 3.83 | Agree |
-| Security | 1\. I feel my personal information is kept private on Katuwang. | 3.66 | Agree |
-|  | 2\. Seeing anonymous IDs (STU-/TUT-) instead of real names makes me more comfortable joining tutoring. | 3.86 | Agree |
-|  | 3\. I could only see my own records, not other students' personal information. | 3.74 | Agree |
-|  | 4\. Logging in and out felt secure. | 3.77 | Agree |
-|  | 5\. I understood the privacy consent I agreed to when signing up. | 3.83 | Agree |
-| Flexibility | 1\. Katuwang worked well on the device I used today. | 3.83 | Agree |
-|  | 2\. I could see and use all the buttons and information without zooming or scrolling sideways. | 3.89 | Agree |
-|  | 3\. I would be able to use Katuwang on the device I have at home. | 3.86 | Agree |
-
-As shown in Table 18, the 35 end users agreed with all 26 statements. They rated the clarity of words, labels, and buttons highest (3.94), followed by having the features they needed and finding pages easily (3.91 each). They also agreed that seeing anonymous IDs instead of real names made them more comfortable joining tutoring (3.86). The lowest-rated statement was that Katuwang worked without errors, blank pages, or crashes (3.60), followed by understanding Katuwang's purpose at first use and getting quick results after a submission (3.63 each). 
+As shown in ~~Table 18~~<mark>Table 21</mark><sup>#29</sup>, the 35 end users agreed with all 26 statements. They rated the clarity of words, labels, and buttons highest (3.94), followed by having the features they needed and finding pages easily (3.91 each). They also agreed that seeing anonymous IDs instead of real names made them more comfortable joining tutoring (3.86). The lowest-rated statement was that Katuwang worked without errors, blank pages, or crashes (3.60), followed by understanding Katuwang's purpose at first use and getting quick results after a submission (3.63 each). 
 
 **4.5 Deployment Environment and Strategy**
 
- 	To document the hardware and software stack supporting system execution and pilot deployment, ~~Table 27~~<mark>Table 19</mark><sup>#20</sup> contrasts the local development and automated-testing environment with the production hosting configuration used for live school access. 
+ 	To document the hardware and software stack supporting system execution and pilot deployment, ~~Table 27~~<mark>Table 22</mark><sup>#20</sup> contrasts the local development and automated-testing environment with the production hosting configuration used for live school access. 
 
-***Table 19\.** Development/testing environment and target production environment* 
+***~~Table 19~~<mark>Table 22</mark><sup>#29</sup>\.** Development/testing environment and target production environment* 
 
 | Component | Development and testing environment | Production deployment environment |
 | ----- | ----- | ----- |
-| Application runtime | Next.js 16.2.12, React 19.2.4, Node.js 24.21.0 | Next.js 16.2.12 production server (next start), run together with a certificate-processing worker |
+| Application runtime | Next.js 16.2.12, React 19.2.4, Node.js 24.21.0 <mark>[confirm]</mark><sup>#21</sup> | Next.js 16.2.12 production server (next start), run together with a certificate-processing worker |
 | Language and type system | TypeScript 5 | TypeScript 5 |
 | Database engine and ORM | MariaDB/MySQL via Prisma ORM 7.8.0 (MariaDB adapter) | Managed MySQL-compatible cloud database via Prisma ORM 7.8.0 |
 | Authentication framework | NextAuth.js 4.24.15 (JWT sessions) | NextAuth.js 4.24.15 (JWT sessions over HTTPS) |
 | Hosting infrastructure | Local developer workstations (Windows 11 / Debian 13\) | Render Web Service |
 | Outbound email service | Optional local SMTP; without a configured provider, email is not sent and a notice is logged | Brevo or Resend transactional email over HTTPS |
-| Domain and TLS | localhost (HTTP) | Custom student domain (.tech / .me) with managed TLS |
+| Domain and TLS | localhost (HTTP) | ~~Custom student domain (.tech / .me) with managed TLS~~<mark>[actual production address, or Render-provided onrender.com subdomain] with managed TLS</mark><sup>#21</sup> |
 | Client devices verified | Desktop workstation (Intel Core i5, 8 GB RAM, SSD) and Android smartphone (Snapdragon 680, 4–6 GB RAM) | TRIS computer laboratory desktops and student/teacher mobile browsers |
 
-<mark>**[#21 FLAG:** Two entries in Table 19 cannot be confirmed from the source code. (1) Node.js 24.21.0 is not pinned in the repository; confirm the version used. (2) The deployment guide still lists the custom domain (.tech / .me) as "to be decided". Give the actual production address, or write "Render-provided onrender.com subdomain with managed TLS" if no custom domain was set up.**]**</mark>
+<mark>**[#21 FLAG:** Fill in the Node.js version used and the actual production address. The deployment guide in the source code still lists the custom domain (.tech / .me) as "to be decided".**]**</mark>
 
-As shown in Table 19, Katuwang runs in production as a persistent Next.js server process on a Render Web Service, together with a certificate-processing worker, and uses a managed MySQL-compatible cloud database. The school therefore does not need to maintain its own server, and the system can be reached from both the TRIS computer laboratory and students' mobile devices. Because the service runs on a free hosting tier, it sleeps after 15 minutes of inactivity. The first request after that can take up to a minute while the service wakes, and the certificate-processing worker pauses during the same period and resumes its queued jobs once the service is awake. The service can be kept responsive by waking it before scheduled school sessions, by having an external uptime monitor ping it at regular intervals, or by moving the same build to an always-on paid instance. Moving to a paid instance requires no code changes, because the database and e-mail settings are read from environment variables.
+As shown in ~~Table 19~~<mark>Table 22</mark><sup>#29</sup>, Katuwang runs in production as a persistent Next.js server process on a Render Web Service, together with a certificate-processing worker, and uses a managed MySQL-compatible cloud database. The school therefore does not need to maintain its own server, and the system can be reached from both the TRIS computer laboratory and students' mobile devices. Because the service runs on a free hosting tier, it sleeps after 15 minutes of inactivity. The first request after that can take up to a minute while the service wakes, and the certificate-processing worker pauses during the same period and resumes its queued jobs once the service is awake. The service can be kept responsive by waking it before scheduled school sessions, by having an external uptime monitor ping it at regular intervals, or by moving the same build to an always-on paid instance. Moving to a paid instance requires no code changes, because the database and e-mail settings are read from environment variables.
