@@ -1,0 +1,81 @@
+%% Literature Map of the Study (Chapter II, Section 2.1)
+%% [PH] = study conducted in a Philippine setting
+flowchart TB
+    TOP["<b>Addressing Academic Skill Gaps through Structured Peer Tutoring</b><br/><i>Review of Related Literature (Chapter II, Section 2.1)</i>"]
+
+    P(["<i>The Problem</i>"])
+    I(["<i>The Intervention</i>"])
+    D(["<i>The Delivery Environment</i>"])
+
+    TOP --> P & I & D
+
+    subgraph S1["<b>2.1.1 Academic Skill Gap</b>"]
+        direction TB
+        A1["<b><i>Persistent and widening gaps</i></b><br/>Scammacca et al. (2020)<br/>Betthäuser et al. (2023)"]
+        A2["<b><i>Foundational deficits in the Philippines</i></b><br/>Igarashi & Suryadarma (2023) [PH]<br/>Baiño (2025) [PH]"]
+        A3["<b><i>Interventions that close gaps</i></b><br/>Aguhayon et al. (2023) [PH]<br/>Campit et al. (2024) [PH]"]
+        A1 ~~~ A2 ~~~ A3
+    end
+
+    subgraph S2["<b>2.1.2 Out-of-Field Teaching</b>"]
+        direction TB
+        B1["<b><i>Effects on instruction and teachers</i></b><br/>Luft et al. (2020)<br/>Hobbs & Porsch (2021)<br/>Recede et al. (2023) [PH]"]
+        B2["<b><i>Collaborative responses</i></b><br/>Goos et al. (2020)<br/>Bajar et al. (2021) [PH]"]
+        B3["<b><i>Persistent challenges of Philippine<br/>out-of-field teachers</i></b><br/>Javier et al. (2026) [PH]"]
+        B1 ~~~ B2 ~~~ B3
+    end
+
+    subgraph S3["<b>2.1.3 Peer Tutoring and Its Effectiveness</b>"]
+        direction TB
+        C1["<b><i>Academic gains across contexts</i></b><br/>Alegre et al. (2020)<br/>Al Yahyaei et al. (2024)<br/>Hidayat & Saad (2025)"]
+        C2["<b><i>Academic gains in Philippine schools</i></b><br/>Atamosa & Dioso (2024) [PH]<br/>Añonuevo (2024) [PH]<br/>Lagmay & Bacena (2025) [PH]"]
+        C3["<b><i>Socio-emotional and buddy-system support</i></b><br/>Adan (2022) [PH]<br/>Hartenstein (2024)<br/>Paw (2025)<br/>Jael & Mangindra (2025) [PH]"]
+        C4["<b><i>Peer-to-peer learning platforms</i></b><br/>Anantha (2022)"]
+        C1 ~~~ C2 ~~~ C3 ~~~ C4
+    end
+
+    subgraph S4["<b>2.1.4 Technology-Mediated Tutoring Management</b>"]
+        direction TB
+        E1["<b><i>Manual-to-digital coordination</i></b><br/>Shan (2024)<br/>Kayanja et al. (2025)"]
+        E2["<b><i>Scalable, data-driven tutoring</i></b><br/>IES (2022)"]
+        E3["<b><i>Participation, collaboration, and usability</i></b><br/>Cha et al. (2025)<br/>Libastari & Ziqri (2026)"]
+        E1 ~~~ E2 ~~~ E3
+    end
+
+    subgraph S5["<b>2.1.5 Data Privacy in Educational Technology</b>"]
+        direction TB
+        F1["<b><i>Compliance with RA 10173</i></b><br/>Sumpingan et al. (2026) [PH]"]
+        F2["<b><i>Data minimization and role-based access</i></b><br/>Ismayilzada et al. (2025)"]
+        F3["<b><i>Risks of student data collection</i></b><br/>Human Rights Watch (2022)"]
+        F1 ~~~ F2 ~~~ F3
+    end
+
+    P --> S1 & S2
+    I --> S3
+    D --> S4 & S5
+
+    GAP["<b>Gap Bridged by the Study (Section 2.2)</b><br/>Existing studies document the severity of skill gaps and the effectiveness of peer tutoring,<br/>and demonstrate web-based tutoring coordination only in well-resourced settings.<br/>None examines a centralized, volunteer-driven digital platform designed for the<br/>socio-economic context of Philippine public resettlement schools."]
+
+    S1 & S2 & S3 & S4 & S5 --> GAP
+
+    STUDY["<b>Katuwang: A Web-Based Peer Tutoring Management Platform</b><br/>for Secondary Students in Taysan Resettlement Integrated School"]
+
+    GAP --> STUDY
+
+    classDef topic fill:#ffffff,stroke:#222,stroke-width:2px,color:#111
+    classDef tier fill:#ececec,stroke:#999,color:#111
+    classDef card fill:#fafafa,stroke:#444,color:#111,text-align:left
+    classDef gap fill:#f1f1f1,stroke:#222,stroke-width:2px,color:#111
+    classDef study fill:#222,stroke:#222,color:#fff
+
+    class TOP topic
+    class P,I,D tier
+    class A1,A2,A3,B1,B2,B3,C1,C2,C3,C4,E1,E2,E3,F1,F2,F3 card
+    class GAP gap
+    class STUDY study
+
+    style S1 fill:#fff,stroke:#222,stroke-width:1.5px
+    style S2 fill:#fff,stroke:#222,stroke-width:1.5px
+    style S3 fill:#fff,stroke:#222,stroke-width:1.5px
+    style S4 fill:#fff,stroke:#222,stroke-width:1.5px
+    style S5 fill:#fff,stroke:#222,stroke-width:1.5px
